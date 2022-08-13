@@ -18,9 +18,15 @@ The format of a JWK is as follows:
 ```
 
 kty is used to identify the type of the JWK, and will always be "RSA".
+<br>
 use is used to identify the usage of the JWK, and will always be "sig".
+<br>
 kid is used as an identifier for the JWK, and is dynamic.
+<br>
 alg is used to identify the used algorithm for signing JWT, and will always be "RS256".
+<br><br>
 
 n is the modulus of the RSA public key. It is BASE64URL encoded and follows the [JWA specification](https://datatracker.ietf.org/doc/html/rfc7518#section-6.3.1.1).
+<br>
 e is the exponent of the RSA public key. It is BASE64URL encoded and follows the [JWA specification](https://datatracker.ietf.org/doc/html/rfc7518#section-6.3.1.2).
+<br>
