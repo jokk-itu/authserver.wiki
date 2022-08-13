@@ -1,5 +1,5 @@
 The JWK endpoint is an HTTP GET endpoint to return a JSON encoded array of JWK.
-The JWK is formatted as depicted in its specification: [JWK Specification](https://datatracker.ietf.org/doc/html/rfc7517).
+The JWK is formatted as depicted in the [JWK Specification](https://datatracker.ietf.org/doc/html/rfc7517).
 
 The array always returns three keys. The first is the newest key which has expired. This is important for resources which has received a JWT which is signed by an expired key. 
 The second JWK is the currently used for signing JWT.
