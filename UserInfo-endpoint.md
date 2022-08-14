@@ -1,0 +1,1 @@
+Implemented as depicted in the [OpenId Connect Core Specification](https://openid.net/specs/openid-connect-core-1_0.html#UserInfo)
