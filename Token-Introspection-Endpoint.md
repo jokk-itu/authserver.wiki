@@ -1,0 +1,1 @@
+Implemented as depicted in [Token Introspection Spec](https://www.rfc-editor.org/rfc/rfc7662.html)
