@@ -5,9 +5,9 @@ erDiagram
         string SecretHash
         ClientType ClientType
         ClientProfile ClientProfile
-        RedirectUri[] RedirectUris
-        Grants[] Grants
-        Scopes[] Scopes
+        RedirectUris RedirectUris
+        Grants Grants
+        Scopes Scopes
     }
     CLIENTPROFILE {
         int Id
@@ -31,14 +31,14 @@ erDiagram
     GRANT {
         int Id
         string Name
-        Client[] Clients
+        Clients Clients
     }
     JWK {
         long KeyId
         DateTime CreatedTimeStamp
-        byte[] PrivateKey
-        byte[] Modulus
-        byte[] Exponent
+        bytes PrivateKey
+        bytes Modulus
+        bytes Exponent
     }
     NONCE {
         long Id
@@ -53,20 +53,20 @@ erDiagram
         int Id
         string Name
         string Secret
-        Scope[] Scopes 
+        Scopes Scopes 
     }
     SCOPE {
         int Id
         string Name
-        Resource[] Resources
-        Client[] Clients
+        Resources Resources
+        Clients Clients
     }
     TOKEN {
         long KeyId
         TokenType TokenType
         string Value
-        DateTime? RevokedAt
-        User? RevokedBy
+        DateTime RevokedAt
+        User RevokedBy
     }
     TOKENTYPE {
         int Id
@@ -77,9 +77,9 @@ erDiagram
         string Name
         string FamilyName
         string GivenName
-        string? MiddleName
-        string? NickName
-        string? Gender
+        string MiddleName
+        string NickName
+        string Gender
         DateTime Birthdate
         string Locale
     }
@@ -88,7 +88,13 @@ erDiagram
     CLIENT }|--|| CLIENTTYPE : has
     CLIENT }|--|{ GRANT : use
     CLIENT }|--|{ SCOPE : use
-    CLIENT ||--|{ REDIRECTURI : has
-
+    CLIENT }|--|{ REDIRECTURI : has
+    CLIENT ||--|{ CODE : has
     
+    CODE }|--|| CODETYPE : is
+
+    TOKEN }|--|| TOKENTYPE : is
+    TOKEN }|--o| USER : revoked
+
+    RESOURCE }|--|{ SCOPE : has
 ```
