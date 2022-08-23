@@ -83,4 +83,12 @@ erDiagram
         DateTime Birthdate
         string Locale
     }
+
+    CLIENT }|--|| CLIENTPROFILE : has
+    CLIENT }|--|| CLIENTTYPE : has
+    CLIENT }|--|{ GRANT : use
+    CLIENT }|--|{ SCOPE : use
+    CLIENT ||--|{ REDIRECTURI : has
+
+    
 ```
