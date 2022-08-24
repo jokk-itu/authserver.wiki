@@ -73,6 +73,7 @@ erDiagram
         string Name
     }
     USER {
+        string Id
         string Address
         string Name
         string FamilyName
@@ -82,6 +83,52 @@ erDiagram
         string Gender
         DateTime Birthdate
         string Locale
+        string UserName
+        string NormalizedUserName
+        string Email
+        string NormalizedEmail
+        bool EmailConfirmed
+        string PasswordHash
+        string SecurityStamp
+        string ConcurrencyStamp
+        string PhoneNumber
+        bool PhoneNumberConfirmed
+        bool TwoFactorEnabled
+        DateTime LockoutEnd
+        bool LockoutEnabled
+        int AccessFailedCount
+        Roles Roles
+    }
+    ROLE {
+        string Id
+        string Name
+        string NormalizedName
+        string ConcurrencyStamp
+        Users Users
+    }
+    USERTOKEN {
+        string UserId
+        string LoginProvider
+        string Name
+        string Value
+    }
+    ROLECLAIM {
+        int Id
+        string RoleId
+        string ClaimType
+        string ClaimValue
+    }
+    USERCLAIM {
+        int Id
+        string UserId
+        string ClaimType
+        string ClaimValue
+    }
+    USERLOGIN {
+        string LoginProvider
+        string ProviderKey
+        string ProviderDisplayName
+        string UserId
     }
 
     CLIENT }|--|| CLIENTPROFILE : has
@@ -97,4 +144,11 @@ erDiagram
     TOKEN }|--o| USER : revoked
 
     RESOURCE }|--|{ SCOPE : has
+
+    USER }|--|{ ROLE : has
+    USER ||--|{ USERTOKEN : has
+    USER ||--|{ USERCLAIM : has
+    USER ||--|{ USERLOGIN : has
+
+    ROLE ||--|{ ROLECLAIM : has
 ```
