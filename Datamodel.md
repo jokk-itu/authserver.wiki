@@ -88,7 +88,7 @@ erDiagram
     CLIENT }|--|| CLIENTTYPE : has
     CLIENT }|--|{ GRANT : use
     CLIENT }|--|{ SCOPE : use
-    CLIENT }|--|{ REDIRECTURI : has
+    CLIENT ||--|{ REDIRECTURI : has
     CLIENT ||--|{ CODE : has
     
     CODE }|--|| CODETYPE : is
