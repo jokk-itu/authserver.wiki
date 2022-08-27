@@ -2,6 +2,7 @@
 erDiagram
     CLIENT {
         int Id
+        string Name
         string SecretHash
         ClientType ClientType
         ClientProfile ClientProfile
@@ -9,24 +10,12 @@ erDiagram
         Grants Grants
         Scopes Scopes
     }
-    CLIENTPROFILE {
-        int Id
-        string Name
-    }
-    CLIENTTYPE {
-        int Id
-        string Name
-    }
     CODE {
         long Id
         bool IsReedemed
         CodeType CodeType
         string Value
         Client Client
-    }
-    CODETYPE {
-        int Id
-        string Name
     }
     GRANT {
         int Id
@@ -67,10 +56,6 @@ erDiagram
         string Value
         DateTime RevokedAt
         User RevokedBy
-    }
-    TOKENTYPE {
-        int Id
-        string Name
     }
     USER {
         string Id
@@ -131,16 +116,11 @@ erDiagram
         string UserId
     }
 
-    CLIENT }|--|| CLIENTPROFILE : has
-    CLIENT }|--|| CLIENTTYPE : has
     CLIENT }|--|{ GRANT : use
     CLIENT }|--|{ SCOPE : use
     CLIENT ||--|{ REDIRECTURI : has
     CLIENT ||--|{ CODE : has
-    
-    CODE }|--|| CODETYPE : is
 
-    TOKEN }|--|| TOKENTYPE : is
     TOKEN }|--o| USER : revoked
 
     RESOURCE }|--|{ SCOPE : has
