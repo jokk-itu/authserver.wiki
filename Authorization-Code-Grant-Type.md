@@ -1,6 +1,9 @@
 ```mermaid
 sequenceDiagram
 actor EndUser
+participant RelayingParty as RP
+participant ProtectedResource as PR
+participant OpenIDProvider as OP
 EndUser->>RelayingParty: Open App
 RelayingParty->>ProtectedResource: GET data
 ProtectedResource->>RelayingParty: Challenge 401
