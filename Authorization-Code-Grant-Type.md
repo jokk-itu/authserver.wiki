@@ -29,27 +29,8 @@ Implemented as it is depicted in the [PKCE Specification](https://datatracker.ie
 
 The logic is used in the authorization code flow, and it is <b>required</b>.
 
-### CodeChallengeMethod
-
-The value must be S256.
-It is sent to the authorize endpoint as a query parameter.
-
-### CodeChallenge
-
-The code verifier is hashed using the codechallengemethod, and becomes the codechallenge.
-It is sent to the authorize endpoint as a query parameter.
-
-### CodeVerifier
-
-The code verifier is sent to the token endpoint in the client's backchannel.
-
 ## OpenId Connect
 
 Implemented as depicted in the [OpenId Connect v1.0 Specification](https://openid.net/specs/openid-connect-core-1_0.html#CodeFlowAuth).
 
 The logic is used in the authorization code flow, and it is <b>required</b>.
-
-### Nonce
-
-A value which it used globally once, and is sent to the authorize endpoint.
-It is then stored in the database, and thus making sure it is never used again.
