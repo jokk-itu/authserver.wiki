@@ -19,6 +19,7 @@ ProtectedResource->>RelayingParty: data Response
 ## Core
 
 Implemented as depicted in the [OAuth 2.0 Specification](https://datatracker.ietf.org/doc/html/rfc6749#section-4.1).
+<br>
 Implemented as depicted in the [OAuth 2.1 Specification](https://datatracker.ietf.org/doc/html/draft-ietf-oauth-v2-1-05).
 
 The flow is initiated by requesting the authorize endpoint, then receive an authorizatio code, at last request the token endpoint with the authorization code, at last receive access and refresh tokens.
