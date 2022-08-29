@@ -1,3 +1,18 @@
+```mermaid
+sequenceDiagram
+actor EndUser
+EndUser->>RelayingParty: Open App
+RelayingParty->>ProtectedResource: GET data
+ProtectedResource->>RelayingParty: Challenge 401
+RelayingParty->>OpenIDProvider: Authorize endpoint
+EndUser->>OpenIDProvider: Login
+OpenIDProvider->>RelayingParty: Code response
+RelayingParty->>OpenIDProvider: Token endpoint
+OpenIDProvider->>RelayingParty: Token response
+RelayingParty->>ProtectedResource: Get data
+ProtectedResource->>RelayingParty: data Response
+```
+
 ## Core
 
 Implemented as depicted in the [OAuth 2.0 Specification](https://datatracker.ietf.org/doc/html/rfc6749#section-4.1).
