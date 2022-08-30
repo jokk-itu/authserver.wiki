@@ -1,4 +1,4 @@
-´´´mermaid
+```mermaid
 sequenceDiagram
 actor EndUser
 participant RelayingParty as RP
@@ -11,7 +11,7 @@ RelayingParty->>OpenIDProvider: Post Token endpoint
 OpenIDProvider->>RelayingParty: Ok 200 with tokens
 RelayingParty->>ProtectedResource: Get data
 ProtectedResource->>RelayingParty: Ok 200 with data
-´´´
+```
 
 ## Core
 
