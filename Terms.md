@@ -23,7 +23,7 @@ A program which is protected, and accepts requests when receving a valid authori
 
 A program which authenticates and requests tokens from the authorization server.
 
-## OAuth 2.0
+## OAuth 2.0 and 2.1
 
 A protocol allowing clients to authenticate at an authorization server,
 and requesting tokens to access protected resources.
