@@ -5,15 +5,15 @@ participant RelayingParty as RP
 participant ProtectedResource as PR
 participant OpenIDProvider as OP
 EndUser->>RelayingParty: Open App
-RelayingParty->>ProtectedResource: GET data
+RelayingParty->>ProtectedResource: Get data
 ProtectedResource->>RelayingParty: Challenge 401
 RelayingParty->>OpenIDProvider: Authorize endpoint
 EndUser->>OpenIDProvider: Login
-OpenIDProvider->>RelayingParty: Code response
-RelayingParty->>OpenIDProvider: Token endpoint
-OpenIDProvider->>RelayingParty: Token response
+OpenIDProvider->>RelayingParty: Redirect 302 with code
+RelayingParty->>OpenIDProvider: Post Token endpoint
+OpenIDProvider->>RelayingParty: Ok 200 with tokens
 RelayingParty->>ProtectedResource: Get data
-ProtectedResource->>RelayingParty: data Response
+ProtectedResource->>RelayingParty: Ok 200 with data
 ```
 
 ## Core
