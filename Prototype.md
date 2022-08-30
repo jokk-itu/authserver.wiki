@@ -1,5 +1,3 @@
-In the folder 'TestSystem', there resides a WebApp which acts as a confidential client and a WebApi which acts as a protected resource.
-
 ## WebApp
 
 It consists of a single MVC ASPNET Core WebApp.
