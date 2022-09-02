@@ -22,15 +22,30 @@ ProtectedResource->>RelayingParty: Ok 200 with data
 4. The Relaying Party then requests the OpenId Provider's token endpoint. The request looks like the following: 
 ```
 POST /connect/v1/token HTTP/1.1
-User-Agent: Kestrel
-Host: https://authorization-server.tech
 Content-Type: application/x-www-form-urlencoded
 Accept: application/json
 
-client_id=test&client_secret=secret&code=bjhberhbehvber&grant_type=code&code_verifier=bgwebuwbefibewfiuwebi&redirect_uri=http://localhost:5002/callback
+client_id=test
+&client_secret=secret
+&code=bjhberhbehvber
+&grant_type=code
+&code_verifier=bgwebuwbefibewfiuwebi
+&redirect_uri=http://localhost:5002/callback
 ```
 
 5. The OpenId Provider then returns a response with three tokens: id, refresh and access.
+```
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  "access_token": "eyngnworngoweinowng",
+  "refresh_token": "eybvnwonvwoenoiewnf",
+  "id_token": "eyfbovnrewovnwoinoiewfn",
+  "expires_at": "2022-09-03 01:10:15:00000",
+  "token_type": "Bearer"
+}
+```
 6. The Relaying party then requests the Protected Resource and sends along the access token.
 7. The Protected Resource returns a response with the protected data.
 
