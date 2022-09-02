@@ -16,6 +16,24 @@ RelayingParty->>ProtectedResource: Get data
 ProtectedResource->>RelayingParty: Ok 200 with data
 ```
 
+1. EndUser opens app and tries to access protected content, which requires an autenticated user.
+2. A challenge is then returned, which is either returned from a Protected Resource or directly in the Relaying Party.
+3. The Relaying Party then requests the authorize endpoint of the OpenId provider. The OpenId Provider returns an HTML form, where the user posts a username and password to authenticate. An authorization code is generated and redirected back to the Relaying Party.
+4. The Relaying Party then requests the OpenId Provider's token endpoint. The request looks like the following: 
+```
+POST /connect/v1/token HTTP/1.1
+User-Agent: Kestrel
+Host: https://authorization-server.tech
+Content-Type: application/x-www-form-urlencoded
+Accept: application/json
+
+client_id=test&client_secret=secret&code=bjhberhbehvber&grant_type=code
+```
+
+5. The OpenId Provider then returns a response with three tokens: id, refresh and access.
+6. The Relaying party then requests the Protected Resource and sends along the access token.
+7. The Protected Resource returns a response with the protected data.
+
 ## Core
 
 Implemented as depicted in the [OAuth 2.0 Specification](https://datatracker.ietf.org/doc/html/rfc6749#section-4.1).
