@@ -27,7 +27,7 @@ Host: https://authorization-server.tech
 Content-Type: application/x-www-form-urlencoded
 Accept: application/json
 
-client_id=test&client_secret=secret&code=bjhberhbehvber&grant_type=code
+client_id=test&client_secret=secret&code=bjhberhbehvber&grant_type=code&code_verifier=bgwebuwbefibewfiuwebi&redirect_uri=http://localhost:5002/callback
 ```
 
 5. The OpenId Provider then returns a response with three tokens: id, refresh and access.
