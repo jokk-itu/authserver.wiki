@@ -19,6 +19,19 @@ ProtectedResource->>RelayingParty: Ok 200 with data
 1. EndUser opens app and tries to access protected content, which requires an autenticated user.
 2. A challenge is then returned, which is either returned from a Protected Resource or directly in the Relaying Party.
 3. The Relaying Party then requests the authorize endpoint of the OpenId provider. The OpenId Provider returns an HTML form, where the user posts a username and password to authenticate. An authorization code is generated and redirected back to the Relaying Party.
+The post request can look like the following:
+```
+POST /connect/v1/authorize?response_type=code&client_id=test&redirect_uri=http://localhost:5002/callback&scope=openid&state=nwieoniewf&code_challenge=nenwioenfoiewnfoio&code_challenge_method=S256&nonce=noienoiwnefoiwenf HTTP/1.1
+Content-Type: application/x-www-form-urlencoded
+
+username=nwefinwfiuewnf&passwordniufiuwebfiuewf
+```
+
+The redirect request can look like the following:
+```
+HTTP/1.1 302 FOUND
+Location: http://localhost:5002/callback?code=wjebfwefwnf&state=nwefwnfjewnf
+```
 4. The Relaying Party then requests the OpenId Provider's token endpoint. The request can look like the following: 
 ```
 POST /connect/v1/token HTTP/1.1
