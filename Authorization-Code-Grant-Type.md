@@ -59,8 +59,20 @@ Content-Type: application/json
   "token_type": "Bearer"
 }
 ```
-6. The Relaying party then requests the Protected Resource and sends along the access token.
-7. The Protected Resource returns a response with the protected data.
+6. The Relaying party then requests the Protected Resource and sends along the access token. The request can look like the following:
+```
+GET /secret HTTP/1.1
+Accept: application/json
+```
+7. The Protected Resource returns a response with the protected data. The response can look like the following:
+```
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  "secret": "secret"
+}
+```
 
 ## Core
 
