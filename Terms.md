@@ -11,7 +11,7 @@ An end user.
 A program forming an http request, this is normally the browser.
 Could also be kestrel in the authorization server.
 
-## AuthorizationServer
+## AuthorizationServer / OpenId Provider
 
 Program authenticating clients and end users, and distributes tokens.
 
