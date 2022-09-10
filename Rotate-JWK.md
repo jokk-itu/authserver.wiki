@@ -1,0 +1,1 @@
+Rotation of JWK is done through the JWK manager.
