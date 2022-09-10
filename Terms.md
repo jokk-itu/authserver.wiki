@@ -1,10 +1,6 @@
-## Enduser
+## Enduser / Resource Owner
 
 A physical user.
-
-## Resource Owner
-
-An end user.
 
 ## User Agent
 
