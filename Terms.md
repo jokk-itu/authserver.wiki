@@ -15,7 +15,7 @@ Program authenticating clients and end users, and distributes tokens.
 
 A program which is protected, and accepts requests when receving a valid authorization header.
 
-## Client
+## Client / Relaying Party
 
 A program which authenticates and requests tokens from the authorization server.
 

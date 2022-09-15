@@ -8,8 +8,12 @@ The internals are build on the principles of clean architecture.
 
 ### Domain
 
+Contains entities of the domain model and constants regarding the domain of OpenId and OAuth.
+
 ### Infrastructure
+
+Contains logic to communicate with the database and the construction of codes and tokens.
 
 ### WebApp
 
-### Contracts
+Contains endpoints and views.

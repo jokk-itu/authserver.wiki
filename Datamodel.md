@@ -60,12 +60,8 @@ erDiagram
     USER {
         string Id
         string Address
-        string Name
-        string FamilyName
-        string GivenName
-        string MiddleName
-        string NickName
-        string Gender
+        string LastName
+        string FirstName
         DateTime Birthdate
         string Locale
         string UserName

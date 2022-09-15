@@ -10,7 +10,7 @@ ProtectedResource->>RelayingParty: Challenge 401
 RelayingParty->>OpenIDProvider: Authorize endpoint
 EndUser->>OpenIDProvider: Login
 OpenIDProvider->>RelayingParty: Redirect 302 with code
-RelayingParty->>OpenIDProvider: Post Token endpoint
+RelayingParty->>OpenIDProvider: Post token endpoint
 OpenIDProvider->>RelayingParty: Ok 200 with tokens
 RelayingParty->>ProtectedResource: Get data
 ProtectedResource->>RelayingParty: Ok 200 with data
@@ -21,7 +21,7 @@ ProtectedResource->>RelayingParty: Ok 200 with data
 3. The Relaying Party then requests the authorize endpoint of the OpenId provider. The OpenId Provider returns an HTML form, where the user posts a username and password to authenticate. An authorization code is generated and redirected back to the Relaying Party.
 The post request can look like the following:
 ```
-POST /connect/v1/authorize?response_type=code&client_id=test&redirect_uri=http://localhost:5002/callback&scope=openid&state=nwieoniewf&code_challenge=nenwioenfoiewnfoio&code_challenge_method=S256&nonce=noienoiwnefoiwenf HTTP/1.1
+POST /connect/authorize?response_type=code&client_id=test&redirect_uri=http://localhost:5002/callback&scope=openid&state=nwieoniewf&code_challenge=nenwioenfoiewnfoio&code_challenge_method=S256&nonce=noienoiwnefoiwenf HTTP/1.1
 Content-Type: application/x-www-form-urlencoded
 
 username=nwefinwfiuewnf&passwordniufiuwebfiuewf
@@ -34,7 +34,7 @@ Location: http://localhost:5002/callback?code=wjebfwefwnf&state=nwefwnfjewnf
 ```
 4. The Relaying Party then requests the OpenId Provider's token endpoint. The request can look like the following: 
 ```
-POST /connect/v1/token HTTP/1.1
+POST /connect/token HTTP/1.1
 Content-Type: application/x-www-form-urlencoded
 Accept: application/json
 
