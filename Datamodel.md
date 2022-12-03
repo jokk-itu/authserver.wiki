@@ -124,7 +124,7 @@ erDiagram
         int SessionId
     }
 
-    RESOURCE ||--o{ RESOURCESCOPES : contains
+    RESOURCE ||--o{ RESOURCESCOPE : contains
 
     USER ||--o| SESSION : contains
 
