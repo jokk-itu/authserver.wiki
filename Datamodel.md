@@ -140,7 +140,7 @@ erDiagram
     CLIENT ||--o{ SESSIONCLIENT : contains
     CLIENT ||--o{ CLIENTSCOPE : contains
 
-    CLIENTRESPONSETYPE |}--|| RESPONSETYPE : contains
+    CLIENTRESPONSETYPE }|--|| RESPONSETYPE : contains
 
     CLIENTGRANTTYPE }|--|| GRANTTYPE : contains
 
