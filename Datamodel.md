@@ -1,61 +1,104 @@
 ```mermaid
 erDiagram
     CLIENT {
-        int Id
+        string Id
         string Name
-        string SecretHash
-        ClientType ClientType
-        ClientProfile ClientProfile
-        RedirectUris RedirectUris
-        Grants Grants
-        Scopes Scopes
+        string Secret
+        string TosUri
+        string PolicyUri
+        string TokenEndpointAuthMethod
+        string SubjectType
+        string ApplicationType
     }
-    CODE {
+    SESSION {
         long Id
-        bool IsReedemed
-        CodeType CodeType
-        string Value
-        Client Client
+        long MaxAge
+        datetime2 Created
+        datetime2 Updated
     }
-    GRANT {
+    SESSIONCLIENTS {
+        string ClientId
+        int SessionId
+    }
+    CLIENTSCOPES {
+        string ClientId
+        int ScopeId
+    }
+    CONSENTEDGRANTCLAIMS {
+        int ConsentGrantId
+        int ConsentedClaimsId
+    }
+    CONSENTEDGRANTSCOPES {
+        int ConsentGrantId
+        int ConsentedScopeId
+    }
+    CONSENTGRANTS {
+        int Id
+        datetime2 IssuedAt
+        datetime2 Updated
+        string ClientId
+        int UserId
+    }
+    CONTACTS {
+        int Id
+        string Email
+    }
+    GRANTTYPES {
         int Id
         string Name
-        Clients Clients
+    }
+    CLAIMS {
+        int Id
+        string Name
+    }
+    CLIENTCONTACTS {
+        string ClientId
+        int ContactId
+    }
+    CLIENTGRANTTYPES {
+        string ClientId
+        int GrantTypeId
+    }
+    CLIENTRESPONSETYPES {
+        string ClientId
+        int ResponseTypeId
     }
     JWK {
         long KeyId
-        DateTime CreatedTimeStamp
+        datetime2 CreatedTimeStamp
         bytes PrivateKey
         bytes Modulus
         bytes Exponent
     }
-    NONCE {
-        long Id
-        string Value
+    RESPONSETYPES {
+        int Id
+        string Name
     }
     REDIRECTURI {
         int Id
         string Uri
-        Client Client
+        string ClientId
     }
     RESOURCE {
         int Id
         string Name
         string Secret
-        Scopes Scopes 
+    }
+    RESOURCESCOPES {
+        int ResourceId
+        int ScopeId
     }
     SCOPE {
         int Id
         string Name
-        Resources Resources
-        Clients Clients
     }
-    TOKEN {
-        long KeyId
-        TokenType TokenType
-        string Value
-        DateTime RevokedAt
-        User RevokedBy
+    AUTHORIZATIONGRANTS {
+        int Id
+        string Code
+        string Nonce
+        bool IsRedeemed
+        int SessionId
+        string ClientId
     }
     USER {
         string Id
@@ -78,38 +121,7 @@ erDiagram
         DateTime LockoutEnd
         bool LockoutEnabled
         int AccessFailedCount
-        Roles Roles
-    }
-    ROLE {
-        string Id
-        string Name
-        string NormalizedName
-        string ConcurrencyStamp
-        Users Users
-    }
-    USERTOKEN {
-        string UserId
-        string LoginProvider
-        string Name
-        string Value
-    }
-    ROLECLAIM {
-        int Id
-        string RoleId
-        string ClaimType
-        string ClaimValue
-    }
-    USERCLAIM {
-        int Id
-        string UserId
-        string ClaimType
-        string ClaimValue
-    }
-    USERLOGIN {
-        string LoginProvider
-        string ProviderKey
-        string ProviderDisplayName
-        string UserId
+        int SessionId
     }
 
     CLIENT }|--|{ GRANT : use
@@ -120,11 +132,4 @@ erDiagram
     TOKEN }|--o| USER : revoked
 
     RESOURCE }|--|{ SCOPE : has
-
-    USER }|--|{ ROLE : has
-    USER ||--|{ USERTOKEN : has
-    USER ||--|{ USERCLAIM : has
-    USER ||--|{ USERLOGIN : has
-
-    ROLE ||--|{ ROLECLAIM : has
 ```

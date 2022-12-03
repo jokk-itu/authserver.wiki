@@ -2,7 +2,7 @@
 
 Used for owners of the relaying party, to manage information regarding the relaying party, such as scopes, grant types and so on.
 
-The OP will expose three endpoints. Create, Update and Read clients.
+The OP will expose four endpoints. Create, Update, Read and Delete clients.
 
 ## Specifications
 
@@ -38,31 +38,13 @@ The flow of creating a client is as follows:
 sequenceDiagram
 actor EndUser
 participant OpenIDProvider as OP
-EndUser->>OpenIDProvider: Get client registration endpoint
-OpenIDProvider->>EndUser: Ok 200 with html form
 EndUser->>OpenIDProvider: Post client registration endpoint
 OpenIDProvider->>EndUser: Created 201 with client information
 ```
 
-1. The EndUser sends an HTTP Get request through the browser to the registration client endpoint with an initial access token as an authorization header. The Get request can look like the following:
+1. The EndUser sends an HTTP Put request to the configuration client endpoint with a registration access token as an authorization header. The Get request can look like the following:
 ```
-GET /connect/client/create HTTP/1.1
-Accept: application/html
-Authorization: Bearer eywoeinwonv
-```
-
-2. The OP sends an HTTP Ok response with a client registration form in html.
-The Ok response can look like the following:
-```
-HTTP/1.1 200 OK
-Content-Type: application/html
-
-<html><head>...</head><body>...</body></html>
-```
-
-3. The EndUser sends an HTTP Put request through a browser to the configuration client endpoint with a registration access token as an authorization header. The Get request can look like the following:
-```
-POST /connect/client/create HTTP/1.1
+POST /connect/client/register HTTP/1.1
 Accept: application/json
 Authorization: Bearer eynwenbovibwwib
 
@@ -76,71 +58,25 @@ Authorization: Bearer eynwenbovibwwib
     "policy_uri": "http://localhost:5002/policy",
     "tos_uri": "http://localhost:5002/tos",
     "subject_type": "public",
-    "token_endpoint_auth_method": "client_secret_post"
+    "token_endpoint_auth_method": "client_secret_post",
+    "scope": "openid api1 identity-provider"
 }
 ```
 
-4. The OP response with a 200 Ok response with client information in json format. The response can look like the following:
+2. The OP response with a 200 Ok response with client information in json format. The response can look like the following:
 ```
 HTTP/1.1 201 Created
 Content-Type: application/json
-Location: http://localhost:5000/connect/client/
+Location: http://localhost:5000/connect/client/configuration
 
 {
     "client_id": "test",
     "client_secret": "secret",
     "client_secret_expires_at": 0m
-    "registration_access_token": "eywbbwoenoewnigfo"
+    "registration_access_token": "eywbbwoenoewnigfo",
+    "registration_client_uri": "http://localhost:5000/connect/client/configuration"
 }
 ```
-
-<br>
-
-List of input fields to fill out, resulting in registrating the client.
-
-### Redirect Uris
-
-A text input field, allowing for multiple redirect uris.
-
-### Response Types
-
-A disabled text input field, which is of value "code".
-It is the only allowed response type.
-
-### Grant Types
-
-A select input field, allowing for multiple grant types.
-The options are: authorization_code and refresh_token.
-
-### Application Type
-
-A group of radio buttons, allowing for one option to be picked.
-The options are: web, native and user-agent.
-
-### Contacts
-
-A text input field, allowing for multiple email addresses to be written.
-
-### Client Name
-
-A text input field, allowing for a unique name to be specified for the client.
-
-### Policy Uri
-
-A text input field, allowing for a uri to be specified, pointing to a privacy policy site of the client.
-
-### TOS Uri
-
-A text input field, allowing for a uri to be specified, pointing to a terms of service site of the client.
-
-### Subject Type
-
-A disabled text input field, which shows the value "public".
-
-### Token Endpoint Auth Method
-
-A disabled text input field, which shows the value "client_secret_post".
-
 
 ## Detailed Design of Updating a Client
 
@@ -149,31 +85,13 @@ The flow of updating a client is as follows:
 sequenceDiagram
 actor EndUser
 participant OpenIDProvider as OP
-EndUser->>OpenIDProvider: Get client configuration endpoint
-OpenIDProvider->>EndUser: Ok 200 with html form
 EndUser->>OpenIDProvider: Put client configuration endpoint
 OpenIDProvider->>EndUser: Ok 200 with client information
 ```
 
-1. The EndUser sends an HTTP Get request through the browser to the configuration client endpoint with a registration access token as an authorization header. The Get request can look like the following:
+1. The EndUser sends an HTTP Put request to the configuration client endpoint with a registration access token as an authorization header. The Get request can look like the following:
 ```
-GET /connect/client/update HTTP/1.1
-Accept: application/html
-Authorization: Bearer eywoeinwonv
-```
-
-2. The OP sends an HTTP Ok response with a client configuration form in html.
-The Ok response can look like the following:
-```
-HTTP/1.1 200 OK
-Content-Type: application/html
-
-<html><head>...</head><body>...</body></html>
-```
-
-3. The EndUser sends an HTTP Put request through a browser to the configuration client endpoint with a registration access token as an authorization header. The Get request can look like the following:
-```
-PUT /connect/client/update HTTP/1.1
+PUT /connect/client/configuration HTTP/1.1
 Authorization: Bearer eynwenbovibwwib
 
 {
@@ -186,59 +104,15 @@ Authorization: Bearer eynwenbovibwwib
     "policy_uri": "http://localhost:5002/policy",
     "tos_uri": "http://localhost:5002/tos",
     "subject_type": "public",
-    "token_endpoint_auth_method": "client_secret_post"
+    "token_endpoint_auth_method": "client_secret_post",
+    "scope": "openid api1"
 }
 ```
 
-4. The OP response with a 200 Ok response with client information in json format. The response can look like the following:
+2. The OP response with a 200 Ok response with client information in json format. The response can look like the following:
 ```
 HTTP/1.1 204 No Content
 ```
-
-The following fields will be displayed in the same format as when registrating the client. The fields which allow for update will not be disabled, unless specified otherwise further in the design.
-
-### Redirect Uris
-
-A text input field, allowing for multiple redirect uris.
-
-### Response Types
-
-A disabled text input field, which is of value "code".
-It is the only allowed response type.
-
-### Grant Types
-
-A select input field, allowing for multiple grant types.
-The options are: authorization_code and refresh_token.
-
-### Application Type
-
-A group of radio buttons, allowing for one option to be picked.
-The options are: web, native and user-agent.
-
-### Contacts
-
-A text input field, allowing for multiple email addresses to be written.
-
-### Client Name
-
-A text input field, allowing for a unique name to be specified for the client.
-
-### Policy Uri
-
-A text input field, allowing for a uri to be specified, pointing to a privacy policy site of the client.
-
-### TOS Uri
-
-A text input field, allowing for a uri to be specified, pointing to a terms of service site of the client.
-
-### Subject Type
-
-A disabled text input field, which shows the value "public".
-
-### Token Endpoint Auth Method
-
-A disabled text input field, which shows the value "client_secret_post".
 
 
 ## Detailed Design of Reading a Client
@@ -272,12 +146,10 @@ Content-Type: application/json
   "contacts": ["test@gmail.com"],
   "tos_uri": "http://localhost:5002/tos",
   "policy_uri": "http://localhost:5002/policy_uri",
-  "jwks_uri": "http://localhost:5000/.well-known/jwks",
   "application_type": "web",
   "subject_type": "public",
   "client_id": "client_id",
   "client_secret": "secret",
-  "registration_access_token": "eywiebwiebvwebvewovn",
   "client_secret_expires_at": 0
 }
 ```
