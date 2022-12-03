@@ -16,50 +16,50 @@ erDiagram
         datetime2 Created
         datetime2 Updated
     }
-    SESSIONCLIENTS {
+    SESSIONCLIENT {
         string ClientId
         int SessionId
     }
-    CLIENTSCOPES {
+    CLIENTSCOPE {
         string ClientId
         int ScopeId
     }
-    CONSENTEDGRANTCLAIMS {
+    CONSENTEDGRANTCLAIM {
         int ConsentGrantId
         int ConsentedClaimsId
     }
-    CONSENTEDGRANTSCOPES {
+    CONSENTEDGRANTSCOPE {
         int ConsentGrantId
         int ConsentedScopeId
     }
-    CONSENTGRANTS {
+    CONSENTGRANT {
         int Id
         datetime2 IssuedAt
         datetime2 Updated
         string ClientId
         int UserId
     }
-    CONTACTS {
+    CONTACT {
         int Id
         string Email
     }
-    GRANTTYPES {
+    GRANTTYPE {
         int Id
         string Name
     }
-    CLAIMS {
+    CLAIM {
         int Id
         string Name
     }
-    CLIENTCONTACTS {
+    CLIENTCONTACT {
         string ClientId
         int ContactId
     }
-    CLIENTGRANTTYPES {
+    CLIENTGRANTTYPE {
         string ClientId
         int GrantTypeId
     }
-    CLIENTRESPONSETYPES {
+    CLIENTRESPONSETYPE {
         string ClientId
         int ResponseTypeId
     }
@@ -70,7 +70,7 @@ erDiagram
         bytes Modulus
         bytes Exponent
     }
-    RESPONSETYPES {
+    RESPONSETYPE {
         int Id
         string Name
     }
@@ -84,7 +84,7 @@ erDiagram
         string Name
         string Secret
     }
-    RESOURCESCOPES {
+    RESOURCESCOPE {
         int ResourceId
         int ScopeId
     }
@@ -92,7 +92,7 @@ erDiagram
         int Id
         string Name
     }
-    AUTHORIZATIONGRANTS {
+    AUTHORIZATIONGRANT {
         int Id
         string Code
         string Nonce
@@ -124,12 +124,32 @@ erDiagram
         int SessionId
     }
 
-    CLIENT }|--|{ GRANT : use
-    CLIENT }|--|{ SCOPE : use
-    CLIENT ||--|{ REDIRECTURI : has
-    CLIENT ||--|{ CODE : has
+    RESOURCE ||--o{ RESOURCESCOPES
 
-    TOKEN }|--o| USER : revoked
+    USER ||--o| SESSION
 
-    RESOURCE }|--|{ SCOPE : has
+    CONTACT ||--o{ CLIENTCONTACT
+
+    AUTHORIZATIONGRANT }|--|| SESSION
+    AUTHORIZATIONGRANT }o--|| CLIENT
+
+    CLIENT ||--|{ REDIRECTURI
+    CLIENT ||--|{ CLIENTRESPONSETYPE
+    CLIENT ||--|{ CLIENTGRANTTYPE
+    CLIENT ||--o{ CLIENTCONTACT
+    CLIENT ||--o{ SESSIONCLIENT
+    CLIENT ||--o{ CLIENTSCOPE
+
+    CLIENTRESPONSETYPE |}--|| RESPONSETYPE
+
+    CLIENTGRANTTYPE }|--|| GRANTTYPE
+
+    CONSENTGRANT ||--o{ CONSENTEDGRANTCLAIM
+    CONSENTGRANT ||--|{ CONSENTEDGRANTSCOPE
+
+    CLAIM ||--o{ CONSENTEDGRANTCLAIM
+
+    SCOPE ||--o{ CONSENTEDGRANTSCOPE
+    SCOPE ||--o{ CLIENTSCOPE
+
 ```
