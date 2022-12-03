@@ -151,5 +151,6 @@ erDiagram
 
     SCOPE ||--o{ CONSENTEDGRANTSCOPE : contains
     SCOPE ||--o{ CLIENTSCOPE : contains
+    SCOPE ||--o{ RESOURCESCOPE : contains
 
 ```
