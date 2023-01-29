@@ -9,7 +9,7 @@ RelayingParty->>ProtectedResource: Get data
 ProtectedResource->>RelayingParty: Challenge 401
 RelayingParty->>OpenIDProvider: Authorize endpoint
 EndUser->>OpenIDProvider: Login
-OpenIDProvider->>RelayingParty: Redirect 302 with code
+OpenIDProvider->>RelayingParty: FormPost submit tokens
 RelayingParty->>OpenIDProvider: Post token endpoint
 OpenIDProvider->>RelayingParty: Ok 200 with tokens
 RelayingParty->>ProtectedResource: Get data
