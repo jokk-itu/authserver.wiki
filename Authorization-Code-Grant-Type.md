@@ -63,16 +63,9 @@ Content-Type: application/json
 ```
 GET /secret HTTP/1.1
 Accept: application/json
+Authorization: Bearer eyngnworngoweinowng
 ```
-7. The Protected Resource returns a response with the protected data. The response can look like the following:
-```
-HTTP/1.1 200 OK
-Content-Type: application/json
-
-{
-  "secret": "secret"
-}
-```
+7. The Protected Resource returns a response with the protected data.
 
 ## Core
 
