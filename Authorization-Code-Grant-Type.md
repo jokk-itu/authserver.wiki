@@ -18,21 +18,13 @@ ProtectedResource->>RelayingParty: Ok 200 with data
 
 1. EndUser opens app and tries to access protected content, which requires an autenticated user.
 2. A challenge is then returned, which is either returned from a Protected Resource or directly in the Relaying Party.
-3. The Relaying Party then requests the authorize endpoint of the OpenId provider. The OpenId Provider returns an HTML form, where the user posts a username and password to authenticate. An authorization code is generated and redirected back to the Relaying Party.
-The post request can look like the following:
+3. The Relaying Party then requests the authorize endpoint of the OpenId provider
+The request can look like the following:
 ```
-POST /connect/authorize?response_type=code&client_id=test&redirect_uri=http://localhost:5002/callback&scope=openid&state=nwieoniewf&code_challenge=nenwioenfoiewnfoio&code_challenge_method=S256&nonce=noienoiwnefoiwenf HTTP/1.1
-Content-Type: application/x-www-form-urlencoded
-
-username=nwefinwfiuewnf&passwordniufiuwebfiuewf
+GET /connect/authorize?client_id=test&state=beewbfw&nonce=njenweewcwecknoiv&code_challenge=bwebowebcew&code_challenge_method=S256&redirect_uri=https://localhost:5000/callback&response_mode=form_post
 ```
-
-The redirect request can look like the following:
-```
-HTTP/1.1 302 FOUND
-Location: http://localhost:5002/callback?code=wjebfwefwnf&state=nwefwnfjewnf
-```
-4. The Relaying Party then requests the OpenId Provider's token endpoint. The request can look like the following: 
+4. The OpenId Provider returns an HTML form, where the user posts a username and password to authenticate. An authorization code is generated and sent back to the Relaying Party, according to the response_mode parameter.
+5. The Relaying Party then requests the OpenId Provider's token endpoint. The request can look like the following: 
 ```
 POST /connect/token HTTP/1.1
 Content-Type: application/x-www-form-urlencoded
@@ -46,7 +38,7 @@ client_id=test
 &redirect_uri=http://localhost:5002/callback
 ```
 
-5. The OpenId Provider then returns a response with three tokens: id, refresh and access. The response can look like the following:
+6. The OpenId Provider then returns a response with three tokens: id, refresh and access. The response can look like the following:
 ```
 HTTP/1.1 200 OK
 Content-Type: application/json
@@ -59,13 +51,13 @@ Content-Type: application/json
   "token_type": "Bearer"
 }
 ```
-6. The Relaying party then requests the Protected Resource and sends along the access token. The request can look like the following:
+7. The Relaying party then requests the Protected Resource and sends along the access token. The request can look like the following:
 ```
 GET /secret HTTP/1.1
 Accept: application/json
 Authorization: Bearer eyngnworngoweinowng
 ```
-7. The Protected Resource returns a response with the protected data.
+8. The Protected Resource returns a response with the protected data.
 
 ## Core
 
