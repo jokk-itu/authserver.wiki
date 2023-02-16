@@ -19,7 +19,7 @@ It consists of a ASPNET Core API hosting Svelte static files.
 The API utilizes the BFF pattern. It controls the authorization code flow with the OP and acts as a reverse-proxy using YARP.
 The Svelte app only communicates with the BFF API.
 
-### Hybrid Blazor App
+### Blazor.Hybrid
 
 It consists of a Hybrid Blazor App for Windows. It acts a native client, and uses the authorization code flow with the OP.
 
