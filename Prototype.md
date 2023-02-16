@@ -23,6 +23,10 @@ The Svelte app only communicates with the BFF API.
 
 It consists of a Hybrid Blazor App for Windows. It acts a native client, and uses the authorization code flow with the OP.
 
+### WorkerService
+
+It consists of a .NET Worker service and uses the client credentials flow with the OP.
+
 ## ProtectedResources
 
 ### WeatherService
