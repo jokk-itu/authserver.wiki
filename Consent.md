@@ -6,5 +6,6 @@
 
 ## Consent Flows
 
-Consent as part of login
+Consent as part of login.
+<br>
 Consent on its own.
