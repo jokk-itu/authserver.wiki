@@ -31,7 +31,7 @@ It can be used to edit the information of the client afterwards.
 
 JWT which is used to access the client registration endpoint.
 
-## Detailed Design of Creating a Client
+## Creating a Client
 
 The flow of creating a client is as follows:
 ```mermaid
@@ -78,7 +78,7 @@ Location: http://localhost:5000/connect/client/configuration
 }
 ```
 
-## Detailed Design of Updating a Client
+## Updating a Client
 
 The flow of updating a client is as follows:
 ```mermaid
@@ -115,7 +115,7 @@ HTTP/1.1 204 No Content
 ```
 
 
-## Detailed Design of Reading a Client
+## Reading a Client
 
 ```mermaid
 sequenceDiagram
@@ -154,7 +154,7 @@ Content-Type: application/json
 }
 ```
 
-## Detailed Design of Deleting a Client
+## Deleting a Client
 
 ```mermaid
 sequenceDiagram
