@@ -2,7 +2,7 @@
 
 ## Specifications
 
-Implemented as it is depicted in the [PKCE Specification](https://datatracker.ietf.org/doc/html/rfc7636).
+Implemented as depicted in the [PKCE Specification](https://datatracker.ietf.org/doc/html/rfc7636).
 <br>
 Implemented as depicted in the [OpenId Connect v1.0 Specification](https://openid.net/specs/openid-connect-core-1_0.html#CodeFlowAuth).
 <br>
