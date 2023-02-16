@@ -72,7 +72,7 @@ Location: http://localhost:5000/connect/client/configuration
 {
     "client_id": "test",
     "client_secret": "secret",
-    "client_secret_expires_at": 0m
+    "client_secret_expires_at": 0,
     "registration_access_token": "eywbbwoenoewnigfo",
     "registration_client_uri": "http://localhost:5000/connect/client/configuration"
 }
