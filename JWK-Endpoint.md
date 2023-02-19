@@ -1,7 +1,18 @@
-The JWK endpoint is an HTTP GET endpoint to return a JSON encoded array of JWK.
-The JWK is formatted as depicted in the [JWK Specification](https://datatracker.ietf.org/doc/html/rfc7517).
+## Introduction
 
-The array always returns three keys. The first is the newest key which has expired. This is important for resources which has received a JWT which is signed by an expired key. 
+The JWK endpoint is an HTTP GET endpoint to return a JSON encoded array of JWK.
+
+## Specifications
+
+[JWA specification](https://datatracker.ietf.org/doc/html/rfc7518#section-6.3.1.2).
+[JWA specification](https://datatracker.ietf.org/doc/html/rfc7518#section-6.3.1.1).
+
+## Terminology
+
+## JWK Endpoint
+
+The array always returns three keys.
+The first is the newest key which has expired. This is important for resources which have received a JWT which is signed by an expired key. 
 The second JWK is the currently used for signing JWT.
 The third JWK is the next in line, when the current JWK expires.
 
@@ -26,7 +37,7 @@ kid is used as an identifier for the JWK, and is dynamic.
 alg is used to identify the used algorithm for signing JWT, and will always be "RS256".
 <br><br>
 
-n is the modulus of the RSA public key. It is BASE64URL encoded and follows the [JWA specification](https://datatracker.ietf.org/doc/html/rfc7518#section-6.3.1.1).
+n is the modulus of the RSA public key. It is BASE64URL encoded.
 <br>
-e is the exponent of the RSA public key. It is BASE64URL encoded and follows the [JWA specification](https://datatracker.ietf.org/doc/html/rfc7518#section-6.3.1.2).
+e is the exponent of the RSA public key. It is BASE64URL encoded.
 <br>
