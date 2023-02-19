@@ -4,9 +4,9 @@ The JWK endpoint is an HTTP GET endpoint to return a JSON encoded array of JWK.
 
 ## Specifications
 
-[JWA specification](https://datatracker.ietf.org/doc/html/rfc7518#section-6.3.1.2).
+[JWA specification Modulus](https://datatracker.ietf.org/doc/html/rfc7518#section-6.3.1.2).
 <br>
-[JWA specification](https://datatracker.ietf.org/doc/html/rfc7518#section-6.3.1.1).
+[JWA specification Exponent](https://datatracker.ietf.org/doc/html/rfc7518#section-6.3.1.1).
 
 ## Terminology
 
