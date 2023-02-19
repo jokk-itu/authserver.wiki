@@ -18,3 +18,4 @@ It is therefore a presumption that when executing the RequestHandler, everything
 ### WebApi
 
 Handles endpoints and views.
+Requests handlers through MediatR and transforms responses into OAuth compliant responses.
