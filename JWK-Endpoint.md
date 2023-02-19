@@ -24,7 +24,7 @@ The format of a JWK is as follows:
   "use": "sig",
   "kid": 1,
   "alg": "RS256",
-  "n": "RANDOM MODULUS",
+  "n": "MODULUS VALUE",
   "e": "AQAB"
 }
 ```
