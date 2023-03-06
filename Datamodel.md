@@ -11,10 +11,11 @@ erDiagram
         string ApplicationType
     }
     SESSION {
-        long Id
+        string Id
         long MaxAge
         datetime2 Created
         datetime2 Updated
+        string UserId
     }
     SESSIONCLIENT {
         string ClientId
@@ -108,20 +109,9 @@ erDiagram
         DateTime Birthdate
         string Locale
         string UserName
-        string NormalizedUserName
         string Email
-        string NormalizedEmail
-        bool EmailConfirmed
-        string PasswordHash
-        string SecurityStamp
-        string ConcurrencyStamp
+        string Password
         string PhoneNumber
-        bool PhoneNumberConfirmed
-        bool TwoFactorEnabled
-        DateTime LockoutEnd
-        bool LockoutEnabled
-        int AccessFailedCount
-        int SessionId
     }
 
     RESOURCE ||--o{ RESOURCESCOPE : contains
