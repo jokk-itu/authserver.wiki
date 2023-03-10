@@ -13,6 +13,7 @@ after login an authorization code is sent back to the client, at last the client
 <br>
 [OAuth 2.1 Specification](https://datatracker.ietf.org/doc/html/draft-ietf-oauth-v2-1-05).
 <br>
+[Authorization Server Issuer Identification](https://datatracker.ietf.org/doc/html/rfc9207).
 
 ## Authorization Code Flow
 
