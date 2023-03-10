@@ -15,9 +15,6 @@ Implemented as depicted in the [OAuth 2.1 Specification](https://datatracker.iet
 ## Authorization Code Flow
 
 ```mermaid
-mermaid.sequenceConfig = {
-  mirrorActors: true,
-};
 sequenceDiagram
 actor EndUser
 participant RelayingParty as RP
@@ -33,6 +30,10 @@ RelayingParty->>OpenIDProvider: Post token endpoint
 OpenIDProvider->>RelayingParty: Ok 200 with tokens
 RelayingParty->>ProtectedResource: Get data
 ProtectedResource->>RelayingParty: Ok 200 with data
+
+mermaid.sequenceConfig = {
+  mirrorActors: true,
+};
 ```
 
 1. EndUser opens app and tries to access protected content, which requires an autenticated user.
