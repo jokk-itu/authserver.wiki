@@ -2,8 +2,6 @@
 
 ## Specifications
 
-## Terminology
-
 ## Id Token
 
 ## Access Token
