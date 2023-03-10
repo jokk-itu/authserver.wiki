@@ -21,7 +21,6 @@ sequenceDiagram
 actor EndUser
 participant RelayingParty as RP
 participant OpenIDProvider as OP
-EndUser->>RelayingParty: Open App
 RelayingParty->>OpenIDProvider: Authorize endpoint
 EndUser->>OpenIDProvider: Login
 OpenIDProvider->>RelayingParty: Formpost authorization code
