@@ -15,6 +15,9 @@ Implemented as depicted in the [OAuth 2.1 Specification](https://datatracker.iet
 ## Authorization Code Flow
 
 ```mermaid
+mermaid.sequenceConfig = {
+  mirrorActors: true,
+};
 sequenceDiagram
 actor EndUser
 participant RelayingParty as RP
