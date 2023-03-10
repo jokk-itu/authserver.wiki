@@ -1,7 +1,7 @@
 ```mermaid
 erDiagram
     CLIENT {
-        string Id PK
+        string Id 
         string Name
         string Secret
         string TosUri
@@ -15,107 +15,107 @@ erDiagram
         string SubjectType
     }
     SESSION {
-        string Id PK
+        string Id 
         bool IsRevoked
     }
     SESSIONCLIENT {
-        string ClientId PK, FK
-        string SessionId PK, FK
+        string ClientId 
+        string SessionId 
     }
     CLIENTSCOPE {
-        string ClientId PK, FK
-        int ScopeId PK, FK
+        string ClientId 
+        int ScopeId 
     }
     CONSENTEDGRANTCLAIM {
-        int ConsentGrantId PK, FK
-        int ConsentedClaimsId PK, FK
+        int ConsentGrantId 
+        int ConsentedClaimsId 
     }
     CONSENTEDGRANTSCOPE {
-        int ConsentGrantId PK, FK
-        int ConsentedScopeId PK, FK
+        int ConsentGrantId 
+        int ConsentedScopeId 
     }
     CONSENTGRANT {
-        int Id PK
+        int Id 
         datetime Updated
-        string ClientId FK
-        int UserId FK
+        string ClientId 
+        int UserId 
     }
     CONTACT {
-        int Id PK
+        int Id 
         string Email
     }
     GRANTTYPE {
-        int Id PK
+        int Id 
         string Name
     }
     CLAIM {
-        int Id PK
+        int Id 
         string Name
     }
     CLIENTCONTACT {
-        string ClientId PK, FK
-        int ContactId PK, FK
+        string ClientId 
+        int ContactId 
     }
     CLIENTGRANTTYPE {
-        string ClientId PK, FK
-        int GrantTypeId PK, FK
+        string ClientId 
+        int GrantTypeId 
     }
     CLIENTRESPONSETYPE {
-        string ClientId PK, FK
-        int ResponseTypeId PK, FK
+        string ClientId 
+        int ResponseTypeId 
     }
     JWK {
-        long KeyId PK
+        long KeyId 
         datetime CreatedTimeStamp
         bytes PrivateKey
         bytes Modulus
         bytes Exponent
     }
     RESPONSETYPE {
-        int Id PK
+        int Id 
         string Name
     }
     REDIRECTURI {
-        int Id PK
+        int Id 
         string Uri
         string Type
-        string ClientId FK
+        string ClientId 
     }
     RESOURCE {
-        string Id PK
+        string Id 
         string Name
         string Secret
     }
     RESOURCESCOPE {
-        int ResourceId PK, FK
-        int ScopeId PK, FK
+        int ResourceId 
+        int ScopeId 
     }
     SCOPE {
-        int Id PK
+        int Id 
         string Name
     }
     AUTHORIZATIONCODE {
-        string Id PK
+        string Id 
         string Value
         bool IsRedeemed
         datetime IssuedAt
         datetime RedeemedAt
-        string AuthorizationCodeGrantId FK
+        string AuthorizationCodeGrantId 
     }
     NONCE {
-        string Id PK
+        string Id 
         string Value
-        string AuthorizationCodeGrantId FK
+        string AuthorizationCodeGrantId 
     }
     AUTHORIZATIONCODEGRANT {
-        string Id PK
+        string Id 
         datetime AuthTime
         bool IsRevoked
-        string SessionId FK
-        string ClientId FK
+        string SessionId 
+        string ClientId 
     }
     USER {
-        string Id PK
+        string Id 
         string UserName
         string Password
         string PhoneNumber
