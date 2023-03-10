@@ -1,146 +1,163 @@
 ```mermaid
 erDiagram
     CLIENT {
-        string Id
+        string Id PK
         string Name
         string Secret
         string TosUri
         string PolicyUri
+        string ClientUri
+        string LogoUri
+        string InitiateLoginUri
+        long DefaultMaxAge
+        string ApplicationType
         string TokenEndpointAuthMethod
         string SubjectType
-        string ApplicationType
     }
     SESSION {
-        string Id
-        long MaxAge
-        datetime2 Created
-        datetime2 Updated
-        string UserId
+        string Id PK
+        bool IsRevoked
     }
     SESSIONCLIENT {
-        string ClientId
-        int SessionId
+        string ClientId PK, FK
+        string SessionId PK, FK
     }
     CLIENTSCOPE {
-        string ClientId
-        int ScopeId
+        string ClientId PK, FK
+        int ScopeId PK, FK
     }
     CONSENTEDGRANTCLAIM {
-        int ConsentGrantId
-        int ConsentedClaimsId
+        int ConsentGrantId PK, FK
+        int ConsentedClaimsId PK, FK
     }
     CONSENTEDGRANTSCOPE {
-        int ConsentGrantId
-        int ConsentedScopeId
+        int ConsentGrantId PK, FK
+        int ConsentedScopeId PK, FK
     }
     CONSENTGRANT {
-        int Id
-        datetime2 IssuedAt
-        datetime2 Updated
-        string ClientId
-        int UserId
+        int Id PK
+        datetime Updated
+        string ClientId FK
+        int UserId FK
     }
     CONTACT {
-        int Id
+        int Id PK
         string Email
     }
     GRANTTYPE {
-        int Id
+        int Id PK
         string Name
     }
     CLAIM {
-        int Id
+        int Id PK
         string Name
     }
     CLIENTCONTACT {
-        string ClientId
-        int ContactId
+        string ClientId PK, FK
+        int ContactId PK, FK
     }
     CLIENTGRANTTYPE {
-        string ClientId
-        int GrantTypeId
+        string ClientId PK, FK
+        int GrantTypeId PK, FK
     }
     CLIENTRESPONSETYPE {
-        string ClientId
-        int ResponseTypeId
+        string ClientId PK, FK
+        int ResponseTypeId PK, FK
     }
     JWK {
-        long KeyId
-        datetime2 CreatedTimeStamp
+        long KeyId PK
+        datetime CreatedTimeStamp
         bytes PrivateKey
         bytes Modulus
         bytes Exponent
     }
     RESPONSETYPE {
-        int Id
+        int Id PK
         string Name
     }
     REDIRECTURI {
-        int Id
+        int Id PK
         string Uri
-        string ClientId
+        string Type
+        string ClientId FK
     }
     RESOURCE {
-        int Id
+        string Id PK
         string Name
         string Secret
     }
     RESOURCESCOPE {
-        int ResourceId
-        int ScopeId
+        int ResourceId PK, FK
+        int ScopeId PK, FK
     }
     SCOPE {
-        int Id
+        int Id PK
         string Name
     }
-    AUTHORIZATIONGRANT {
-        int Id
-        string Code
-        string Nonce
+    AUTHORIZATIONCODE {
+        string Id PK
+        string Value
         bool IsRedeemed
-        int SessionId
-        string ClientId
+        datetime IssuedAt
+        datetime RedeemedAt
+        string AuthorizationCodeGrantId FK
+    }
+    NONCE {
+        string Id PK
+        string Value
+        string AuthorizationCodeGrantId FK
+    }
+    AUTHORIZATIONCODEGRANT {
+        string Id PK
+        datetime AuthTime
+        bool IsRevoked
+        string SessionId FK
+        string ClientId FK
     }
     USER {
-        string Id
+        string Id PK
+        string UserName
+        string Password
+        string PhoneNumber
+        string Email
+        bool IsEmailVerified
+        bool IsPhoneNumberVerified
         string Address
         string LastName
         string FirstName
         DateTime Birthdate
         string Locale
-        string UserName
-        string Email
-        string Password
-        string PhoneNumber
     }
 
-    RESOURCE ||--o{ RESOURCESCOPE : contains
+    RESOURCE ||--o{ RESOURCESCOPE : ""
 
-    USER ||--o| SESSION : contains
+    CONTACT ||--o{ CLIENTCONTACT : ""
 
-    CONTACT ||--o{ CLIENTCONTACT : contains
+    USER ||--o{ CONSENTGRANT : ""
+    USER ||--o{ SESSION : ""
 
-    AUTHORIZATIONGRANT }|--|| SESSION : contains
-    AUTHORIZATIONGRANT }o--|| CLIENT : contains
+    AUTHORIZATIONCODEGRANT }|--|| SESSION : ""
+    AUTHORIZATIONCODEGRANT }o--|| CLIENT : ""
+    AUTHORIZATIONCODEGRANT ||--|{ NONCE : ""
+    AUTHORIZATIONCODEGRANT ||--|{ AUTHORIZATIONCODE : ""
 
-    CLIENT ||--|{ REDIRECTURI : contains
-    CLIENT ||--|{ CLIENTRESPONSETYPE : contains
-    CLIENT ||--|{ CLIENTGRANTTYPE : contains
-    CLIENT ||--o{ CLIENTCONTACT : contains
-    CLIENT ||--o{ SESSIONCLIENT : contains
-    CLIENT ||--o{ CLIENTSCOPE : contains
+    CLIENT ||--|{ REDIRECTURI : ""
+    CLIENT ||--|{ CLIENTRESPONSETYPE : ""
+    CLIENT ||--|{ CLIENTGRANTTYPE : ""
+    CLIENT ||--o{ CLIENTCONTACT : ""
+    CLIENT ||--o{ SESSIONCLIENT : ""
+    CLIENT ||--o{ CLIENTSCOPE : ""
 
-    CLIENTRESPONSETYPE }|--|| RESPONSETYPE : contains
+    CLIENTRESPONSETYPE }|--|| RESPONSETYPE : ""
 
-    CLIENTGRANTTYPE }|--|| GRANTTYPE : contains
+    CLIENTGRANTTYPE }|--|| GRANTTYPE : ""
 
-    CONSENTGRANT ||--o{ CONSENTEDGRANTCLAIM : contains
-    CONSENTGRANT ||--|{ CONSENTEDGRANTSCOPE : contains
+    CONSENTGRANT ||--o{ CONSENTEDGRANTCLAIM : ""
+    CONSENTGRANT ||--|{ CONSENTEDGRANTSCOPE : ""
 
-    CLAIM ||--o{ CONSENTEDGRANTCLAIM : contains
+    CLAIM ||--o{ CONSENTEDGRANTCLAIM : ""
 
-    SCOPE ||--o{ CONSENTEDGRANTSCOPE : contains
-    SCOPE ||--o{ CLIENTSCOPE : contains
-    SCOPE ||--o{ RESOURCESCOPE : contains
-
+    SCOPE ||--o{ CONSENTEDGRANTSCOPE : ""
+    SCOPE ||--o{ CLIENTSCOPE : ""
+    SCOPE ||--o{ RESOURCESCOPE : ""
 ```
